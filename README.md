@@ -21,6 +21,10 @@ plain DP there (1.9× measured on independent random strings).
   API and a command-line program in each language.
 - No dependencies beyond a C99 compiler, Python 3.8 or Node 18.
 
+## AI disclosure
+
+Nearly the entirety of the work for this project was done by Claude (Opus 5.5).
+
 ## Quick start
 
 ```
