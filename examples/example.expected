@@ -1,0 +1,16 @@
+kitten -> sitting
+engine wave-dense
+cost 3
+cigar 1X3=1X1=1I
+A kitten-
+  .|||.| 
+B sitting
+
+GATTACAGATTACA -> GACTATAGGATTCA
+engine band
+cost 6
+cigar 2=1X2=1X1=1I4=1D2=
+A GATTACA-GATTACA
+  ||.||.| |||| ||
+B GACTATAGGATT-CA
+

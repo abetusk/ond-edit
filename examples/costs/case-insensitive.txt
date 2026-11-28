@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: CC0-1.0
+#
+# To the extent possible under law, the authors have waived all copyright
+# and related or neighboring rights to this file (CC0 1.0 Universal, see
+# LICENSE).
+#
+
+# Case-insensitive comparison: pairing a letter with the same letter in
+# the other case is free; every other unequal pair costs 2.
+#
+sub 2
+sub a A 0
+sub A a 0
+sub b B 0
+sub B b 0
+sub c C 0
+sub C c 0
+sub d D 0
+sub D d 0
+sub e E 0
+sub E e 0
+sub f F 0
+sub F f 0
+sub g G 0
+sub G g 0
+sub h H 0
+sub H h 0
+sub i I 0
+sub I i 0
+sub j J 0
+sub J j 0
+sub k K 0
+sub K k 0
+sub l L 0
+sub L l 0
+sub m M 0
+sub M m 0
+sub n N 0
+sub N n 0
+sub o O 0
+sub O o 0
+sub p P 0
+sub P p 0
+sub q Q 0
+sub Q q 0
+sub r R 0
+sub R r 0
+sub s S 0
+sub S s 0
+sub t T 0
+sub T t 0
+sub u U 0
+sub U u 0
+sub v V 0
+sub V v 0
+sub w W 0
+sub W w 0
+sub x X 0
+sub X x 0
+sub y Y 0
+sub Y y 0
+sub z Z 0
+sub Z z 0

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: CC0-1.0
+
+     To the extent possible under law, the authors have waived all copyright
+     and related or neighboring rights to this file (CC0 1.0 Universal, see
+     LICENSE).
+
+     ond-edit in a web page with a plain script tag, no modules or build
+     step.  Open this file directly in a browser (file:// works). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ond-edit in the browser</title>
+<style>
+  body     { font-family: sans-serif; max-width: 52em; margin: 2em auto; padding: 0 1em; }
+  textarea { width: 100%; font-family: monospace; }
+  pre      { background: #f4f4f4; padding: 0.8em; overflow-x: auto; }
+  label    { display: block; margin-top: 0.8em; font-weight: bold; }
+</style>
+<script src="../../js/ondedit.js"></script>
+</head>
+<body>
+<h1>ond-edit in the browser</h1>
+
+<p>The page loads <code>js/ondedit.js</code> with a plain
+<code>&lt;script&gt;</code> tag, which defines the global
+<code>ondedit</code>.</p>
+
+<label for="a">A</label>
+<textarea id="a" rows="2">GATTACAGATTACA</textarea>
+<label for="b">B</label>
+<textarea id="b" rows="2">GACTATAGGATTCA</textarea>
+<label for="costs">Cost lines (empty: Levenshtein)</label>
+<textarea id="costs" rows="6">sub 3
+sub A G 1
+sub G A 1
+sub C T 1
+sub T C 1</textarea>
+<p><button id="go">Align</button></p>
+<pre id="result"></pre>
+
+<h2>The example program</h2>
+<p>The same output as <code>examples/js/example.js</code>:</p>
+<pre id="example"></pre>
+
+<script>
+  function report(A, B, c) {
+    var r = ondedit.align(A, B, c);
+    return A + " -> " + B + "\n" +
+           "engine " + r.stats.engine + ( r.stats.dense ? "-dense" : "" ) + "\n" +
+           "cost " + r.cost + "\n" +
+           "cigar " + ondedit.cigar(A, B, r.ops) + "\n" +
+           ondedit.rows(A, B, r.ops);
+  }
+
+  function align() {
+    var out = document.getElementById("result");
+    try {
+      var c = new ondedit.Costs();
+      c.applyText(document.getElementById("costs").value, "cost lines");
+      out.textContent = report(document.getElementById("a").value.trim(),
+                               document.getElementById("b").value.trim(), c);
+    }
+    catch (e) {
+      out.textContent = e.message;
+    }
+  }
+
+  var c = new ondedit.Costs();
+  var text = report("kitten", "sitting", c);
+  c.applyText("match 0\nsub 3\nsub A G 1\nsub G A 1\nsub C T 1\nsub T C 1\n" +
+              "ins 2\ndel 2\nins A 3\ndel A 3\nins G 1");
+  text += report("GATTACAGATTACA", "GACTATAGGATTCA", c);
+  document.getElementById("example").textContent = text;
+
+  document.getElementById("go").onclick = align;
+  align();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "ondedit",
+  "version": "0.1.0",
+  "description": "Output-sensitive optimal global alignment with a per-character cost table",
+  "license": "CC0-1.0",
+  "main": "js/ondedit.js",
+  "browser": "js/ondedit.js",
+  "exports": {
+    ".": {
+      "import": "./js/ondedit.mjs",
+      "require": "./js/ondedit.js"
+    }
+  },
+  "bin": {
+    "ondedit-js": "js/cli.js"
+  },
+  "files": [
+    "js/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/test_js.mjs && node test/test_js_legacy.js"
+  }
+}

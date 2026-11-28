@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: CC0-1.0
+#
+# To the extent possible under law, the authors have waived all copyright
+# and related or neighboring rights to this file (CC0 1.0 Universal, see
+# LICENSE).
+#
+
+# A similarity score written as costs: a match earns 2 (cost -2), a
+# mismatch costs 1, a gap character costs 2.  The optimal cost is minus
+# the best score.
+#
+match -2
+sub 1
+ins 2
+del 2

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: CC0-1.0
+#
+# To the extent possible under law, the authors have waived all copyright
+# and related or neighboring rights to this file (CC0 1.0 Universal, see
+# LICENSE).
+#
+
+# Insertions and deletions only (the diff / longest-common-subsequence
+# model): pairing two different characters costs as much as deleting one
+# and inserting the other, so the optimal cost is n + m - 2 LCS.
+#
+sub 2

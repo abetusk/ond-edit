@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC0-1.0
+#
+# To the extent possible under law, the authors have waived all copyright
+# and related or neighboring rights to this file (CC0 1.0 Universal, see
+# LICENSE).
+#
+
+[build-system]
+requires      = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "ondedit"
+version         = "0.1.0"
+description     = "Output-sensitive optimal global alignment with a per-character cost table"
+readme          = "README.md"
+license         = { text = "CC0-1.0" }
+requires-python = ">=3.8"
+
+[project.scripts]
+ondedit-py = "ondedit:cli"
+
+[tool.setuptools]
+py-modules  = ["ondedit"]
+package-dir = { "" = "python" }

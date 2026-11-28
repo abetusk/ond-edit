@@ -1,0 +1,37 @@
+$ ondedit -s kitten sitting -p
+cost 3
+cigar 1X3=1X1=1I
+
+A kitten-
+  .|||.| 
+B sitting
+
+
+$ ondedit -s kitten sitting -d -c examples/costs/indel-only.txt
+cost 5
+
+$ ondedit -s 'Hello World' 'hELLO wORLD' -c examples/costs/case-insensitive.txt
+cost 0
+cigar 5X1=5X
+
+$ ondedit -s GATTACA GCATGCA -c examples/costs/similarity.txt
+cost -5
+cigar 1=2X1=1X2=
+
+$ ondedit -c examples/costs/dna.txt examples/data/a.txt examples/data/b.txt -p
+cost 7
+cigar 7=1X7=1D7=1I5=
+
+A ACGTTGCAAGTCCTAGGCTAACG-TTAGC
+  |||||||.||||||| ||||||| |||||
+B ACGTTGCTAGTCCTA-GCTAACGTTTAGC
+
+
+$ ondedit -s ACGT AGGT -t 'sub C G 0'
+cost 0
+cigar 1=1X2=
+
+$ ondedit -s 'a b' a_b -t 'sub 0x20 _ 0'
+cost 0
+cigar 1=1X1=
+
